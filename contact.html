@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us - Stackly</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+<style id="real-final-sticky-header-force">
+
+/* ===== REAL FINAL FIX: HEADER MUST STAY FIXED ON DESKTOP + MOBILE ===== */
+:root { --stackly-header-height: 96px; --stackly-header-height-mobile: 76px; }
+html, body { margin: 0 !important; overflow-x: hidden !important; }
+body { padding-top: var(--stackly-header-height) !important; }
+.navbar, nav.navbar {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  width: 100% !important;
+  min-height: var(--stackly-header-height) !important;
+  padding: 12px 0 !important;
+  z-index: 999999999 !important;
+  background: #ffffff !important;
+  box-shadow: 0 8px 24px rgba(0,0,0,.08) !important;
+  transform: translateZ(0) !important;
+  -webkit-transform: translateZ(0) !important;
+  opacity: 1 !important;
+}
+.navbar.scrolled, nav.navbar.scrolled {
+  position: fixed !important;
+  top: 0 !important;
+  padding: 10px 0 !important;
+  background: #ffffff !important;
+}
+.navbar .container, nav.navbar .container {
+  min-height: 72px !important;
+  display: flex !important;
+  align-items: center !important;
+}
+.navbar .logo, nav.navbar .logo, .logo {
+  display: inline-flex !important;
+  align-items: center !important;
+  flex-shrink: 0 !important;
+  min-width: 190px !important;
+}
+.navbar .logo img, nav.navbar .logo img, .logo img {
+  width: 185px !important;
+  max-width: 185px !important;
+  height: auto !important;
+  max-height: 72px !important;
+  object-fit: contain !important;
+  display: block !important;
+  filter: none !important;
+  -webkit-filter: none !important;
+  mix-blend-mode: normal !important;
+  opacity: 1 !important;
+}
+.footer .logo img {
+  width: 170px !important;
+  max-width: 170px !important;
+  filter: none !important;
+  -webkit-filter: none !important;
+}
+.hero, .page-hero { padding-top: 0 !important; }
+.auth-page, .dash-page { margin-top: 0 !important; }
+@media (max-width: 768px) {
+  :root { --stackly-header-height: var(--stackly-header-height-mobile); }
+  body { padding-top: var(--stackly-header-height-mobile) !important; }
+  .navbar, nav.navbar {
+    min-height: var(--stackly-header-height-mobile) !important;
+    padding: 8px 0 !important;
+  }
+  .navbar .container, nav.navbar .container { min-height: 60px !important; }
+  .navbar .logo, nav.navbar .logo, .logo { min-width: 150px !important; }
+  .navbar .logo img, nav.navbar .logo img, .logo img {
+    width: 150px !important;
+    max-width: 150px !important;
+    max-height: 58px !important;
+  }
+  .footer .logo img { width: 145px !important; max-width: 145px !important; }
+}
+</style>
+<style id="home-mobile-header-final-fix">
+
+/* ===== FINAL CLEAN HEADER + HOME MOBILE FIX (07-Jul) ===== */
+:root{
+  --final-header-desktop: 96px;
+  --final-header-mobile: 76px;
+}
+html, body{
+  margin:0 !important;
+  max-width:100% !important;
+  overflow-x:hidden !important;
+}
+body{
+  padding-top:var(--final-header-desktop) !important;
+}
+.navbar, nav.navbar{
+  position:fixed !important;
+  top:0 !important;
+  left:0 !important;
+  right:0 !important;
+  width:100% !important;
+  min-height:var(--final-header-desktop) !important;
+  padding:12px 0 !important;
+  z-index:2147483647 !important;
+  background:#ffffff !important;
+  box-shadow:0 8px 24px rgba(0,0,0,.08) !important;
+  transform:none !important;
+  -webkit-transform:none !important;
+  opacity:1 !important;
+}
+.navbar.scrolled, nav.navbar.scrolled{
+  position:fixed !important;
+  top:0 !important;
+  background:#ffffff !important;
+  padding:10px 0 !important;
+}
+.navbar .container, nav.navbar .container{
+  min-height:72px !important;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:space-between !important;
+}
+.navbar .logo, nav.navbar .logo, .logo{
+  display:inline-flex !important;
+  align-items:center !important;
+  flex-shrink:0 !important;
+  min-width:190px !important;
+}
+.navbar .logo img, nav.navbar .logo img, .logo img{
+  width:185px !important;
+  max-width:185px !important;
+  height:auto !important;
+  max-height:72px !important;
+  object-fit:contain !important;
+  display:block !important;
+  filter:none !important;
+  -webkit-filter:none !important;
+  mix-blend-mode:normal !important;
+  opacity:1 !important;
+  background:transparent !important;
+}
+.footer .logo img{
+  width:170px !important;
+  max-width:170px !important;
+  height:auto !important;
+  filter:none !important;
+  -webkit-filter:none !important;
+}
+.hero{
+  min-height:calc(100vh - var(--final-header-desktop)) !important;
+  padding-top:0 !important;
+  padding-bottom:50px !important;
+  align-items:center !important;
+}
+.hero .container{
+  padding-top:24px !important;
+}
+.page-hero{
+  padding-top:70px !important;
+}
+.auth-page, .dash-page{
+  padding-top:36px !important;
+}
+@media (max-width:768px){
+  body{
+    padding-top:var(--final-header-mobile) !important;
+  }
+  .navbar, nav.navbar{
+    min-height:var(--final-header-mobile) !important;
+    padding:8px 0 !important;
+  }
+  .navbar .container, nav.navbar .container{
+    min-height:60px !important;
+    padding-left:22px !important;
+    padding-right:22px !important;
+  }
+  .navbar .logo, nav.navbar .logo, .logo{
+    min-width:170px !important;
+  }
+  .navbar .logo img, nav.navbar .logo img, .logo img{
+    width:170px !important;
+    max-width:170px !important;
+    max-height:60px !important;
+  }
+  .hamburger{
+    display:flex !important;
+    position:relative !important;
+    z-index:2147483647 !important;
+  }
+  .hero{
+    min-height:auto !important;
+    display:block !important;
+    padding-top:36px !important;
+    padding-bottom:46px !important;
+    overflow:hidden !important;
+  }
+  .hero .container{
+    display:grid !important;
+    grid-template-columns:1fr !important;
+    gap:24px !important;
+    padding-top:0 !important;
+    text-align:center !important;
+    align-items:start !important;
+  }
+  .hero-content{
+    width:100% !important;
+    max-width:100% !important;
+    margin:0 auto !important;
+  }
+  .hero-content h1{
+    font-size:2.15rem !important;
+    line-height:1.28 !important;
+    margin:0 0 20px !important;
+    padding-top:0 !important;
+    word-break:normal !important;
+  }
+  .hero-content p{
+    font-size:1rem !important;
+    line-height:1.7 !important;
+    margin:0 auto 26px !important;
+    max-width:95% !important;
+  }
+  .hero-buttons{
+    justify-content:center !important;
+  }
+  .hero-stats{
+    justify-content:center !important;
+    gap:18px !important;
+    margin-top:28px !important;
+    padding-top:22px !important;
+  }
+  .hero-image{
+    width:100% !important;
+    margin-top:4px !important;
+  }
+  .hero-image .main-img{
+    max-width:330px !important;
+    width:92% !important;
+  }
+  .page-hero{
+    padding-top:54px !important;
+  }
+  .auth-page, .dash-page{
+    padding-top:28px !important;
+  }
+}
+@media (max-width:480px){
+  .navbar .container, nav.navbar .container{
+    padding-left:20px !important;
+    padding-right:20px !important;
+  }
+  .navbar .logo, nav.navbar .logo, .logo{
+    min-width:160px !important;
+  }
+  .navbar .logo img, nav.navbar .logo img, .logo img{
+    width:160px !important;
+    max-width:160px !important;
+  }
+  .hero{
+    padding-top:34px !important;
+  }
+  .hero-content h1{
+    font-size:2rem !important;
+    line-height:1.3 !important;
+  }
+  .hero-content p{
+    font-size:.96rem !important;
+    max-width:100% !important;
+  }
+}
+
+</style>
+</head>
+<body>
+
+  <div id="preloader"><div class="loader"></div></div>
+  <button id="back-to-top"><i class="fas fa-arrow-up"></i></button>
+
+  <nav class="navbar">
+    <div class="container">
+      <a href="index.html" class="logo"><img src="images/stackly logo.webp" alt="Stackly"></a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="events.html">Events</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="contact.html" class="active">Contact</a></li>
+        <li><a href="login.html" class="btn-login">Login</a></li>
+        <li><a href="signup.html" class="btn-nav">Sign Up</a></li>
+      </ul>
+      <button class="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="page-hero">
+    <div class="container">
+      <h1>Contact <span>Us</span></h1>
+      <p>Ready to start planning? We'd love to hear from you. Get in touch and let's create magic together.</p>
+      <div class="breadcrumb"><a href="index.html">Home</a> <span>/</span> <span>Contact</span></div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="contact-page">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="fade-in-left">
+          <div class="section-header" style="text-align:left">
+            <h2>Get in Touch</h2>
+            <div class="divider" style="margin:20px 0"></div>
+            <p style="text-align:left;margin:0">Have a question, idea, or ready to book? We're here to help.</p>
+          </div>
+          <div class="contact-info-cards">
+            <div class="contact-info-card stagger-1">
+              <div class="icon"><i class="fas fa-map-marker-alt"></i></div>
+              <div>
+                <h4>Visit Us</h4>
+                <p>123 Event Street, Suite 100<br>New York, NY 10001</p>
+              </div>
+            </div>
+            <div class="contact-info-card stagger-2">
+              <div class="icon"><i class="fas fa-phone-alt"></i></div>
+              <div>
+                <h4>Call Us</h4>
+                <p>+1 (555) 123-4567<br>Mon-Sat: 9AM - 8PM</p>
+              </div>
+            </div>
+            <div class="contact-info-card stagger-3">
+              <div class="icon"><i class="fas fa-envelope"></i></div>
+              <div>
+                <h4>Email Us</h4>
+                <p>hello@stackly.com<br>support@stackly.com</p>
+              </div>
+            </div>
+            <div class="contact-info-card stagger-4">
+              <div class="icon"><i class="fas fa-clock"></i></div>
+              <div>
+                <h4>Office Hours</h4>
+                <p>Monday - Saturday: 9AM - 8PM<br>Sunday: By Appointment</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="fade-in-right">
+          <form class="contact-form" id="contactForm">
+            <h3>Send Us a Message</h3>
+            <div class="form-group">
+              <input type="text" placeholder="Your Name" pattern="[A-Za-z\s]+" title="Only alphabets allowed" required>
+            </div>
+            <div class="form-group">
+              <input type="email" id="contactEmail" placeholder="Your Email" inputmode="email" autocomplete="email" pattern="^[a-zA-Z0-9._%+-]+@gmail\.com$" title="Email must end with @gmail.com" required>
+              <small id="emailError" class="email-error" style="display:none;color:#e11d48;font-size:0.82rem;margin-top:6px;font-weight:500;">Email must end with @gmail.com</small>
+            </div>
+            <div class="form-group">
+              <select>
+                <option value="">Event Type</option>
+                <option>Wedding</option>
+                <option>Corporate</option>
+                <option>Music Festival</option>
+                <option>Private Party</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <textarea placeholder="Your Message" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%"><i class="fas fa-paper-plane"></i> Send Message</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Map -->
+  <section class="map-section">
+    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3022.9663095919367!2d-73.9857!3d40.7484!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDDCsDQ0JzU0LjIiTiA3M8KwNTknMDguNSJX!5e0!3m2!1sen!2sus!4v1" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+  </section>
+
+  <!-- FAQ -->
+  <section class="services" style="background:#fff">
+    <div class="container">
+      <div class="section-header fade-in">
+        <h2>Frequently Asked Questions</h2>
+        <div class="divider"></div>
+        <p>Quick answers to common questions about our services.</p>
+      </div>
+      <div style="max-width:800px;margin:0 auto">
+        <div class="service-detailed-card fade-in-up stagger-1" style="grid-template-columns:1fr;gap:10px;margin-bottom:15px;cursor:pointer">
+          <h3 style="display:flex;justify-content:space-between;align-items:center;font-family:'Poppins',sans-serif;font-size:1.05rem">
+            How far in advance should I book?
+            <i class="fas fa-chevron-down" style="color:var(--primary);transition:var(--transition)"></i>
+          </h3>
+          <p style="display:none;margin-top:10px;padding-top:15px;border-top:1px solid #e0e0e0">We recommend booking at least 3-6 months in advance for weddings and large events, and 4-8 weeks for smaller gatherings. However, we can often accommodate last-minute requests depending on availability.</p>
+        </div>
+        <div class="service-detailed-card fade-in-up stagger-2" style="grid-template-columns:1fr;gap:10px;margin-bottom:15px;cursor:pointer">
+          <h3 style="display:flex;justify-content:space-between;align-items:center;font-family:'Poppins',sans-serif;font-size:1.05rem">
+            What is your pricing structure?
+            <i class="fas fa-chevron-down" style="color:var(--primary);transition:var(--transition)"></i>
+          </h3>
+          <p style="display:none;margin-top:10px;padding-top:15px;border-top:1px solid #e0e0e0">We offer three main packages — Essential, Premium, and Luxury — each designed to suit different budgets and needs. We also provide fully customized quotes for unique requirements. Contact us for a free consultation and detailed pricing.</p>
+        </div>
+        <div class="service-detailed-card fade-in-up stagger-3" style="grid-template-columns:1fr;gap:10px;margin-bottom:15px;cursor:pointer">
+          <h3 style="display:flex;justify-content:space-between;align-items:center;font-family:'Poppins',sans-serif;font-size:1.05rem">
+            Do you handle both small and large events?
+            <i class="fas fa-chevron-down" style="color:var(--primary);transition:var(--transition)"></i>
+          </h3>
+          <p style="display:none;margin-top:10px;padding-top:15px;border-top:1px solid #e0e0e0">Absolutely! We've managed events ranging from intimate dinners for 20 guests to large-scale festivals with over 50,000 attendees. No matter the size, we bring the same passion and professionalism to every project.</p>
+        </div>
+        <div class="service-detailed-card fade-in-up stagger-4" style="grid-template-columns:1fr;gap:10px;margin-bottom:15px;cursor:pointer">
+          <h3 style="display:flex;justify-content:space-between;align-items:center;font-family:'Poppins',sans-serif;font-size:1.05rem">
+            Can you work within my budget?
+            <i class="fas fa-chevron-down" style="color:var(--primary);transition:var(--transition)"></i>
+          </h3>
+          <p style="display:none;margin-top:10px;padding-top:15px;border-top:1px solid #e0e0e0">Yes! We believe exceptional events are possible at any budget. During our initial consultation, we'll discuss your budget and create a plan that maximizes impact while respecting your financial parameters. Transparency is key to our approach.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta" style="background:var(--gradient2)">
+    <div class="container">
+      <div class="cta-content fade-in">
+        <h2>Let's Start Planning Your Event</h2>
+        <p>Your dream event is just a conversation away. Reach out today and let's make it happen.</p>
+        <a href="404.html" class="btn btn-light"><i class="fas fa-phone"></i> Call Us Now</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo" style="color:#fff"><img src="images/stackly logo.webp" alt="Stackly"></a>
+          <p>Creating unforgettable experiences for over a decade. From intimate gatherings to grand celebrations, we bring your vision to life.</p>
+          <div class="footer-social">
+            <a href="404.html"><i class="fab fa-facebook-f"></i></a>
+            <a href="404.html"><i class="fab fa-instagram"></i></a>
+            <a href="404.html"><i class="fab fa-twitter"></i></a>
+            <a href="404.html"><i class="fab fa-linkedin-in"></i></a>
+            <a href="404.html"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+        <div>
+          <h3>Quick Links</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="events.html">Events</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Services</h3>
+          <ul class="footer-links">
+            <li><a href="#">Event Planning</a></li>
+            <li><a href="#">Creative Design</a></li>
+            <li><a href="#">Entertainment</a></li>
+            <li><a href="#">Catering</a></li>
+            <li><a href="#">Photography</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Contact Info</h3>
+          <ul class="footer-contact">
+            <li><i class="fas fa-map-marker-alt"></i> 123 Event Street, NY 10001</li>
+            <li><i class="fas fa-phone"></i> +1 (555) 123-4567</li>
+            <li><i class="fas fa-envelope"></i> hello@stackly.com</li>
+            <li><i class="fas fa-clock"></i> Mon-Sat: 9AM - 8PM</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Stackly. All rights reserved. Designed with <i class="fas fa-heart" style="color:#e84393"></i></p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // FAQ accordion
+    document.querySelectorAll('.service-detailed-card').forEach(card => {
+      card.addEventListener('click', () => {
+        const answer = card.querySelector('p');
+        const icon = card.querySelector('.fa-chevron-down');
+        if (answer.style.display === 'none' || !answer.style.display) {
+          answer.style.display = 'block';
+          icon.style.transform = 'rotate(180deg)';
+        } else {
+          answer.style.display = 'none';
+          icon.style.transform = 'rotate(0deg)';
+        }
+      });
+    });
+
+    // Contact email validation - allow only emails ending with @gmail.com
+    const contactEmail = document.getElementById('contactEmail');
+    const emailError = document.getElementById('emailError');
+
+    function validateGmailOnly() {
+      if (!contactEmail) return true;
+      const value = contactEmail.value.trim().toLowerCase();
+      const isValid = /^[a-z0-9._%+-]+@gmail\.com$/.test(value);
+
+      if (value && !isValid) {
+        contactEmail.setCustomValidity('Email must end with @gmail.com');
+        if (emailError) emailError.style.display = 'block';
+      } else {
+        contactEmail.setCustomValidity('');
+        if (emailError) emailError.style.display = 'none';
+      }
+      return isValid;
+    }
+
+    if (contactEmail) {
+      contactEmail.addEventListener('input', validateGmailOnly);
+      contactEmail.addEventListener('blur', validateGmailOnly);
+    }
+
+    // Form submission
+    document.getElementById('contactForm')?.addEventListener('submit', function(e) {
+      if (!validateGmailOnly()) {
+        e.preventDefault();
+        contactEmail.reportValidity();
+        return;
+      }
+
+      e.preventDefault();
+      const btn = this.querySelector('button[type="submit"]');
+      btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+      btn.disabled = true;
+      setTimeout(() => {
+        window.location.href = '404.html';
+      }, 1500);
+    });
+  </script>
+  <script src="js/main.js"></script>
+</body>
+</html>

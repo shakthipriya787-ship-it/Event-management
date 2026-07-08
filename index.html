@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stackly - Premier Event Management</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+<style id="real-final-sticky-header-force">
+
+/* ===== REAL FINAL FIX: HEADER MUST STAY FIXED ON DESKTOP + MOBILE ===== */
+:root { --stackly-header-height: 96px; --stackly-header-height-mobile: 76px; }
+html, body { margin: 0 !important; overflow-x: hidden !important; }
+body { padding-top: var(--stackly-header-height) !important; }
+.navbar, nav.navbar {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  width: 100% !important;
+  min-height: var(--stackly-header-height) !important;
+  padding: 12px 0 !important;
+  z-index: 999999999 !important;
+  background: #ffffff !important;
+  box-shadow: 0 8px 24px rgba(0,0,0,.08) !important;
+  transform: translateZ(0) !important;
+  -webkit-transform: translateZ(0) !important;
+  opacity: 1 !important;
+}
+.navbar.scrolled, nav.navbar.scrolled {
+  position: fixed !important;
+  top: 0 !important;
+  padding: 10px 0 !important;
+  background: #ffffff !important;
+}
+.navbar .container, nav.navbar .container {
+  min-height: 72px !important;
+  display: flex !important;
+  align-items: center !important;
+}
+.navbar .logo, nav.navbar .logo, .logo {
+  display: inline-flex !important;
+  align-items: center !important;
+  flex-shrink: 0 !important;
+  min-width: 190px !important;
+}
+.navbar .logo img, nav.navbar .logo img, .logo img {
+  width: 185px !important;
+  max-width: 185px !important;
+  height: auto !important;
+  max-height: 72px !important;
+  object-fit: contain !important;
+  display: block !important;
+  filter: none !important;
+  -webkit-filter: none !important;
+  mix-blend-mode: normal !important;
+  opacity: 1 !important;
+}
+.footer .logo img {
+  width: 170px !important;
+  max-width: 170px !important;
+  filter: none !important;
+  -webkit-filter: none !important;
+}
+.hero, .page-hero { padding-top: 0 !important; }
+.auth-page, .dash-page { margin-top: 0 !important; }
+@media (max-width: 768px) {
+  :root { --stackly-header-height: var(--stackly-header-height-mobile); }
+  body { padding-top: var(--stackly-header-height-mobile) !important; }
+  .navbar, nav.navbar {
+    min-height: var(--stackly-header-height-mobile) !important;
+    padding: 8px 0 !important;
+  }
+  .navbar .container, nav.navbar .container { min-height: 60px !important; }
+  .navbar .logo, nav.navbar .logo, .logo { min-width: 150px !important; }
+  .navbar .logo img, nav.navbar .logo img, .logo img {
+    width: 150px !important;
+    max-width: 150px !important;
+    max-height: 58px !important;
+  }
+  .footer .logo img { width: 145px !important; max-width: 145px !important; }
+}
+</style>
+<style id="home-mobile-header-final-fix">
+
+/* ===== FINAL CLEAN HEADER + HOME MOBILE FIX (07-Jul) ===== */
+:root{
+  --final-header-desktop: 96px;
+  --final-header-mobile: 76px;
+}
+html, body{
+  margin:0 !important;
+  max-width:100% !important;
+  overflow-x:hidden !important;
+}
+body{
+  padding-top:var(--final-header-desktop) !important;
+}
+.navbar, nav.navbar{
+  position:fixed !important;
+  top:0 !important;
+  left:0 !important;
+  right:0 !important;
+  width:100% !important;
+  min-height:var(--final-header-desktop) !important;
+  padding:12px 0 !important;
+  z-index:2147483647 !important;
+  background:#ffffff !important;
+  box-shadow:0 8px 24px rgba(0,0,0,.08) !important;
+  transform:none !important;
+  -webkit-transform:none !important;
+  opacity:1 !important;
+}
+.navbar.scrolled, nav.navbar.scrolled{
+  position:fixed !important;
+  top:0 !important;
+  background:#ffffff !important;
+  padding:10px 0 !important;
+}
+.navbar .container, nav.navbar .container{
+  min-height:72px !important;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:space-between !important;
+}
+.navbar .logo, nav.navbar .logo, .logo{
+  display:inline-flex !important;
+  align-items:center !important;
+  flex-shrink:0 !important;
+  min-width:190px !important;
+}
+.navbar .logo img, nav.navbar .logo img, .logo img{
+  width:185px !important;
+  max-width:185px !important;
+  height:auto !important;
+  max-height:72px !important;
+  object-fit:contain !important;
+  display:block !important;
+  filter:none !important;
+  -webkit-filter:none !important;
+  mix-blend-mode:normal !important;
+  opacity:1 !important;
+  background:transparent !important;
+}
+.footer .logo img{
+  width:170px !important;
+  max-width:170px !important;
+  height:auto !important;
+  filter:none !important;
+  -webkit-filter:none !important;
+}
+.hero{
+  min-height:calc(100vh - var(--final-header-desktop)) !important;
+  padding-top:0 !important;
+  padding-bottom:50px !important;
+  align-items:center !important;
+}
+.hero .container{
+  padding-top:100px !important;
+}
+.page-hero{
+  padding-top:70px !important;
+}
+.auth-page, .dash-page{
+  padding-top:36px !important;
+}
+@media (max-width:768px){
+  body{
+    padding-top:var(--final-header-mobile) !important;
+  }
+  .navbar, nav.navbar{
+    min-height:var(--final-header-mobile) !important;
+    padding:8px 0 !important;
+  }
+  .navbar .container, nav.navbar .container{
+    min-height:60px !important;
+    padding-left:22px !important;
+    padding-right:22px !important;
+  }
+  .navbar .logo, nav.navbar .logo, .logo{
+    min-width:170px !important;
+  }
+  .navbar .logo img, nav.navbar .logo img, .logo img{
+    width:170px !important;
+    max-width:170px !important;
+    max-height:60px !important;
+  }
+  .hamburger{
+    display:flex !important;
+    position:relative !important;
+    z-index:2147483647 !important;
+  }
+  .hero{
+    min-height:auto !important;
+    display:block !important;
+    padding-top:36px !important;
+    padding-bottom:46px !important;
+    overflow:hidden !important;
+  }
+  .hero .container{
+    display:grid !important;
+    grid-template-columns:1fr !important;
+    gap:24px !important;
+    padding-top:32px !important;
+    text-align:center !important;
+    align-items:start !important;
+  }
+  .hero-content{
+    width:100% !important;
+    max-width:100% !important;
+    margin:0 auto !important;
+  }
+  .hero-content h1{
+    font-size:2.15rem !important;
+    line-height:1.28 !important;
+    margin:0 0 20px !important;
+    padding-top:0 !important;
+    word-break:normal !important;
+  }
+  .hero-content p{
+    font-size:1rem !important;
+    line-height:1.7 !important;
+    margin:0 auto 26px !important;
+    max-width:95% !important;
+  }
+  .hero-buttons{
+    justify-content:center !important;
+  }
+  .hero-stats{
+    justify-content:center !important;
+    gap:18px !important;
+    margin-top:28px !important;
+    padding-top:22px !important;
+  }
+  .hero-image{
+    width:100% !important;
+    margin-top:4px !important;
+  }
+  .hero-image .main-img{
+    max-width:330px !important;
+    width:92% !important;
+  }
+  .page-hero{
+    padding-top:54px !important;
+  }
+  .auth-page, .dash-page{
+    padding-top:28px !important;
+  }
+}
+@media (max-width:480px){
+  .navbar .container, nav.navbar .container{
+    padding-left:20px !important;
+    padding-right:20px !important;
+  }
+  .navbar .logo, nav.navbar .logo, .logo{
+    min-width:160px !important;
+  }
+  .navbar .logo img, nav.navbar .logo img, .logo img{
+    width:160px !important;
+    max-width:160px !important;
+  }
+  .hero{
+    padding-top:34px !important;
+  }
+  .hero-content h1{
+    font-size:2rem !important;
+    line-height:1.3 !important;
+  }
+  .hero-content p{
+    font-size:.96rem !important;
+    max-width:100% !important;
+  }
+}
+
+</style>
+<style id="stackly-page-final-overrides">
+
+/* ===== STACKLY TESTER FINAL FIXES - 08 JUL 2026 ===== */
+html, body { max-width: 100% !important; overflow-x: hidden !important; }
+body { padding-top: var(--final-header-desktop, 96px) !important; }
+.hero {
+  min-height: calc(100vh - var(--final-header-desktop, 96px)) !important;
+  padding-top: 34px !important;
+  padding-bottom: 70px !important;
+  overflow: visible !important;
+}
+.hero .container {
+  padding-top: 28px !important;
+  align-items: center !important;
+}
+.hero-content { overflow: visible !important; }
+.hero-content h1 {
+  line-height: 1.18 !important;
+  margin-top: 0 !important;
+  padding-top: 8px !important;
+  overflow: visible !important;
+}
+.testimonials { overflow: hidden !important; }
+.testimonials-grid { transform: none !important; overflow: visible !important; }
+.testimonial-card { transform: none !important; position: relative !important; }
+.team-card .team-img {
+  height: 320px !important;
+  background: #f7f5ff !important;
+}
+.team-card .team-img img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center top !important;
+  image-rendering: auto !important;
+  filter: none !important;
+}
+.team-card:hover .team-img img { transform: none !important; }
+.dash-page {
+  padding: 30px 20px 50px !important;
+  gap: 24px !important;
+  min-height: calc(100vh - var(--final-header-desktop, 96px)) !important;
+  align-items: flex-start !important;
+}
+.dash-sidebar { top: 116px !important; }
+.dash-main { width: 100% !important; }
+.stats-grid { margin-bottom: 24px !important; }
+.dash-grid-cols { margin-bottom: 24px !important; }
+.dashboard-extra-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin: 0 0 24px;
+}
+.dashboard-extra-card {
+  background: #fff;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 22px;
+  min-height: 150px;
+}
+.dashboard-extra-card h3 {
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 12px;
+}
+.dashboard-extra-card h3 i { color: var(--primary); }
+.dashboard-extra-card p, .dashboard-extra-card li { color: #666; font-size: .9rem; line-height: 1.6; }
+.dashboard-extra-card ul { list-style: none; padding: 0; margin: 0; }
+.dashboard-extra-card li { padding: 6px 0; border-bottom: 1px solid #f1f1f1; }
+.dashboard-extra-card li:last-child { border-bottom: 0; }
+@media (max-width: 1024px) {
+  .dashboard-extra-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 768px) {
+  body { padding-top: var(--final-header-mobile, 76px) !important; }
+  .hero {
+    min-height: auto !important;
+    padding-top: 20px !important;
+    padding-bottom: 44px !important;
+    overflow: visible !important;
+  }
+  .hero .container {
+    padding-top: 18px !important;
+    gap: 24px !important;
+  }
+  .hero-content h1 {
+    font-size: 1.92rem !important;
+    line-height: 1.25 !important;
+    padding-top: 10px !important;
+    margin-bottom: 16px !important;
+  }
+  .testimonials { padding: 70px 0 !important; }
+  .testimonials-grid {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 20px !important;
+    transform: none !important;
+  }
+  .testimonial-card {
+    position: relative !important;
+    transform: none !important;
+    opacity: 1 !important;
+    width: 100% !important;
+  }
+  .team { padding: 70px 0 !important; }
+  .team-grid { max-width: 380px !important; }
+  .team-card .team-img { height: 310px !important; }
+  .dash-page {
+    padding: 18px 14px 36px !important;
+    display: block !important;
+    min-height: auto !important;
+  }
+  .dash-main { margin: 0 !important; padding: 0 !important; }
+}
+@media (max-width: 480px) {
+  .hero-content h1 { font-size: 1.78rem !important; line-height: 1.28 !important; }
+  .team-card .team-img { height: 285px !important; }
+  .dashboard-extra-card { padding: 18px; }
+}
+</style>
+
+<style id="home-hero-header-gap-fix">
+/* Fix: prevent home hero title from hiding under fixed header */
+@media (min-width: 769px) {
+  body { padding-top: 120px !important; }
+  .hero {
+    padding-top: 72px !important;
+    min-height: calc(100vh - 120px) !important;
+    overflow: visible !important;
+  }
+  .hero .container {
+    padding-top: 55px !important;
+  }
+  .hero-content h1 {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+    line-height: 1.16 !important;
+  }
+}
+@media (max-width: 768px) {
+  body { padding-top: 76px !important; }
+  .hero {
+    padding-top: 36px !important;
+    overflow: visible !important;
+  }
+  .hero .container {
+    padding-top: 28px !important;
+  }
+}
+</style>
+
+<style id="real-final-mobile-hero-visible-fix">
+
+/* ===== REAL FINAL MOBILE HERO FIX - content should never go under header ===== */
+@media (max-width: 768px) {
+  body:has(.hero) {
+    padding-top: 104px !important;
+  }
+  .navbar,
+  nav.navbar {
+    min-height: 96px !important;
+    padding: 10px 0 !important;
+  }
+  .navbar .container,
+  nav.navbar .container {
+    min-height: 76px !important;
+  }
+  .hero {
+    margin-top: 0 !important;
+    padding-top: 34px !important;
+    padding-bottom: 48px !important;
+    min-height: auto !important;
+    height: auto !important;
+    overflow: visible !important;
+    display: block !important;
+  }
+  .hero .container {
+    padding-top: 0 !important;
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    align-items: start !important;
+    text-align: center !important;
+    gap: 26px !important;
+  }
+  .hero-content {
+    padding-top: 0 !important;
+    margin-top: 0 !important;
+    overflow: visible !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+  .hero-content h1 {
+    display: block !important;
+    margin: 0 auto 20px !important;
+    padding: 0 !important;
+    font-size: 2rem !important;
+    line-height: 1.32 !important;
+    max-width: 96% !important;
+    overflow: visible !important;
+  }
+  .hero-content p {
+    margin: 0 auto 28px !important;
+    max-width: 96% !important;
+  }
+  .hero-buttons {
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 18px !important;
+  }
+  .hero-buttons .btn {
+    width: min(250px, 92%) !important;
+    justify-content: center !important;
+  }
+  .hero-image {
+    margin-top: 4px !important;
+  }
+}
+@media (max-width: 480px) {
+  body:has(.hero) {
+    padding-top: 104px !important;
+  }
+  .hero {
+    padding-top: 30px !important;
+  }
+  .hero-content h1 {
+    font-size: 1.9rem !important;
+    line-height: 1.34 !important;
+  }
+}
+
+
+
+/* ===== STACKLY V6: ONLY GAP FIXES REQUESTED ===== */
+@media (min-width: 769px) {
+  /* Home page desktop: remove unwanted empty space below fixed header */
+  body:has(.hero) {
+    padding-top: var(--final-header-desktop, 96px) !important;
+  }
+  .hero {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+    min-height: calc(100vh - var(--final-header-desktop, 96px)) !important;
+    height: auto !important;
+  }
+  .hero .container {
+    padding-top: 18px !important;
+    align-items: center !important;
+  }
+  .hero-content,
+  .hero-content h1 {
+    margin-top: 0 !important;
+  }
+
+  /* User/Admin dashboard desktop: remove sidebar/menu/logout empty gaps */
+  .dash-page {
+    padding: 22px 20px 34px !important;
+    gap: 20px !important;
+    min-height: calc(100vh - var(--final-header-desktop, 96px)) !important;
+  }
+  .dash-sidebar {
+    top: 108px !important;
+    padding: 20px 16px !important;
+    align-self: flex-start !important;
+  }
+  .dash-sidebar .user-avatar {
+    padding-bottom: 14px !important;
+    margin-bottom: 14px !important;
+  }
+  .dash-sidebar .sidebar-nav {
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  .dash-sidebar .sidebar-nav li {
+    margin: 0 0 4px !important;
+  }
+  .dash-sidebar .sidebar-nav a {
+    padding: 10px 14px !important;
+  }
+  .dash-sidebar .sidebar-nav .logout {
+    margin-top: 4px !important;
+    margin-bottom: 0 !important;
+  }
+  .dash-main {
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  .dash-header {
+    margin-bottom: 20px !important;
+  }
+  .stats-grid,
+  .dash-grid-cols,
+  .dashboard-extra-grid {
+    margin-bottom: 18px !important;
+  }
+}
+</style>
+</head>
+<body>
+
+  <div id="preloader">
+    <div class="loader"></div>
+  </div>
+
+  <button id="back-to-top"><i class="fas fa-arrow-up"></i></button>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="container">
+      <a href="index.html" class="logo"><img src="images/stackly logo.webp" alt="Stackly"></a>
+      <ul class="nav-links">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="events.html">Events</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="login.html" class="btn-login">Login</a></li>
+        <li><a href="signup.html" class="btn-nav">Sign Up</a></li>
+      </ul>
+      <button class="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero" id="home">
+    <div class="floating-elements">
+      <div class="floating-el"></div>
+      <div class="floating-el"></div>
+      <div class="floating-el"></div>
+    </div>
+    <div class="container">
+      <div class="hero-content fade-in-left">
+        <h1>Crafting Unforgettable <span>Moments</span> That Last Forever</h1>
+        <p>From intimate gatherings to grand celebrations, we bring your vision to life with exceptional creativity, flawless execution, and passionate attention to every detail.</p>
+        <div class="hero-buttons">
+          <a href="events.html" class="btn btn-primary"><i class="fas fa-calendar-check"></i> Explore Events</a>
+          <a href="contact.html" class="btn btn-secondary"><i class="fas fa-comment"></i> Get in Touch</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat">
+            <h3 class="counter" data-target="500">0+</h3>
+            <p>Events Managed</p>
+          </div>
+          <div class="stat">
+            <h3 class="counter" data-target="300">0+</h3>
+            <p>Happy Clients</p>
+          </div>
+          <div class="stat">
+            <h3 class="counter" data-target="12">0+</h3>
+            <p>Years Experience</p>
+          </div>
+        </div>
+      </div>
+      <div class="hero-image fade-in-right">
+        <div class="shape"></div>
+        <div class="shape2"></div>
+        <img src="images/hero-main.webp" alt="Event Celebration" class="main-img">
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section class="about" id="about">
+    <div class="container">
+      <div class="about-image fade-in-left">
+        <img src="./images/event-planners-in-kerala.webp" alt="About Stackly">
+        <div class="experience-badge">
+          <h3>12+</h3>
+          <p>Years of Excellence</p>
+        </div>
+      </div>
+      <div class="about-content fade-in-right">
+        <div class="section-header" style="text-align:left">
+          <h2>We Make Your Events Extraordinary</h2>
+          <div class="divider" style="margin:20px 0"></div>
+        </div>
+        <p>At Stackly, we believe every event tells a story. Our passionate team of creative professionals works tirelessly to transform your vision into an immersive experience that captivates guests and creates lasting memories.</p>
+        <p>From concept development to day-of coordination, we handle every aspect with precision and care, ensuring your event flows seamlessly from start to finish.</p>
+        <div class="about-features">
+          <div class="about-feature"><i class="fas fa-check-circle"></i> Creative Design</div>
+          <div class="about-feature"><i class="fas fa-check-circle"></i> Perfect Execution</div>
+          <div class="about-feature"><i class="fas fa-check-circle"></i> Budget Friendly</div>
+          <div class="about-feature"><i class="fas fa-check-circle"></i> 24/7 Support</div>
+        </div>
+        <a href="about.html" class="btn btn-primary">Learn More <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section class="services" id="services">
+    <div class="container">
+      <div class="section-header fade-in">
+        <h2>Our Premium Services</h2>
+        <div class="divider"></div>
+        <p>Comprehensive event solutions tailored to your unique needs and vision.</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card fade-in-up stagger-1">
+          <div class="icon"><i class="fas fa-calendar-alt"></i></div>
+          <h3>Event Planning</h3>
+          <p>End-to-end planning and coordination for corporate events, weddings, and private celebrations.</p>
+        </div>
+        <div class="service-card fade-in-up stagger-2">
+          <div class="icon"><i class="fas fa-paint-brush"></i></div>
+          <h3>Creative Design</h3>
+          <p>Stunning visual concepts, themes, and decorations that bring your event's story to life.</p>
+        </div>
+        <div class="service-card fade-in-up stagger-3">
+          <div class="icon"><i class="fas fa-music"></i></div>
+          <h3>Entertainment</h3>
+          <p>Live bands, DJs, performers, and interactive experiences that keep guests engaged.</p>
+        </div>
+        <div class="service-card fade-in-up stagger-4">
+          <div class="icon"><i class="fas fa-utensils"></i></div>
+          <h3>Catering</h3>
+          <p>Exquisite culinary experiences crafted by top chefs to delight every palate.</p>
+        </div>
+        <div class="service-card fade-in-up stagger-5">
+          <div class="icon"><i class="fas fa-camera"></i></div>
+          <h3>Photography</h3>
+          <p>Professional photo and video coverage to capture every magical moment of your event.</p>
+        </div>
+        <div class="service-card fade-in-up stagger-6">
+          <div class="icon"><i class="fas fa-laptop"></i></div>
+          <h3>Tech Solutions</h3>
+          <p>State-of-the-art AV, live streaming, and virtual event platforms for hybrid experiences.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Upcoming Events -->
+  <section class="events" id="events">
+    <div class="container">
+      <div class="section-header fade-in">
+        <h2>Upcoming Events</h2>
+        <div class="divider"></div>
+        <p>Don't miss out on these extraordinary experiences crafted just for you.</p>
+      </div>
+      <div class="events-grid">
+        <div class="event-card fade-in-up stagger-1">
+          <div class="event-date">
+            <h3>15</h3>
+            <p>Aug 2026</p>
+          </div>
+          <div class="event-details">
+            <h3>Summer Music Festival</h3>
+            <p>An electrifying weekend featuring top artists, immersive stages, and unforgettable performances under the stars.</p>
+            <div class="event-meta">
+              <span><i class="fas fa-map-marker-alt"></i> Central Park</span>
+              <span><i class="fas fa-clock"></i> 4:00 PM</span>
+            </div>
+          </div>
+        </div>
+        <div class="event-card fade-in-up stagger-2">
+          <div class="event-date">
+            <h3>22</h3>
+            <p>Sep 2026</p>
+          </div>
+          <div class="event-details">
+            <h3>Corporate Gala Night</h3>
+            <p>An elegant evening of networking, fine dining, and celebration with industry leaders and visionaries.</p>
+            <div class="event-meta">
+              <span><i class="fas fa-map-marker-alt"></i> Grand Ballroom</span>
+              <span><i class="fas fa-clock"></i> 7:00 PM</span>
+            </div>
+          </div>
+        </div>
+        <div class="event-card fade-in-up stagger-3">
+          <div class="event-date">
+            <h3>05</h3>
+            <p>Oct 2026</p>
+          </div>
+          <div class="event-details">
+            <h3>Wedding Expo 2026</h3>
+            <p>Discover the latest trends in wedding planning with top vendors, stunning displays, and expert advice.</p>
+            <div class="event-meta">
+              <span><i class="fas fa-map-marker-alt"></i> Convention Center</span>
+              <span><i class="fas fa-clock"></i> 10:00 AM</span>
+            </div>
+          </div>
+        </div>
+        <div class="event-card fade-in-up stagger-4">
+          <div class="event-date">
+            <h3>12</h3>
+            <p>Nov 2026</p>
+          </div>
+          <div class="event-details">
+            <h3>Food & Wine Festival</h3>
+            <p>A culinary journey featuring renowned chefs, wine tastings, and gastronomic delights from around the world.</p>
+            <div class="event-meta">
+              <span><i class="fas fa-map-marker-alt"></i> Harbor Plaza</span>
+              <span><i class="fas fa-clock"></i> 12:00 PM</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section class="gallery" id="gallery">
+    <div class="container">
+      <div class="section-header fade-in">
+        <h2>Our Gallery</h2>
+        <div class="divider"></div>
+        <p>A glimpse into the magical moments we've created for our clients.</p>
+      </div>
+      <div class="gallery-grid">
+        <div class="gallery-item fade-in-up stagger-1">
+          <img src="images/grand-celebration.webp" alt="Gallery 1">
+          <div class="overlay"><i class="fas fa-expand"></i><p>Grand Celebrations</p></div>
+        </div>
+        <div class="gallery-item fade-in-up stagger-2">
+          <img src="images/live-events.webp" alt="Gallery 2">
+          <div class="overlay"><i class="fas fa-expand"></i><p>Live Events</p></div>
+        </div>
+        <div class="gallery-item fade-in-up stagger-3">
+          <img src="images/wedding-magic.webp" alt="Gallery 3">
+          <div class="overlay"><i class="fas fa-expand"></i><p>Wedding Magic</p></div>
+        </div>
+        <div class="gallery-item fade-in-up stagger-4">
+          <img src="images/music-festivals.webp" alt="Gallery 4">
+          <div class="overlay"><i class="fas fa-expand"></i><p>Music Festivals</p></div>
+        </div>
+        <div class="gallery-item fade-in-up stagger-5">
+          <img src="images/corporate-events.webp" alt="Gallery 5">
+          <div class="overlay"><i class="fas fa-expand"></i><p>Corporate Events</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="testimonials" id="testimonials">
+    <div class="container">
+      <div class="section-header fade-in">
+        <h2>What Our Clients Say</h2>
+        <div class="divider"></div>
+        <p>Hear from those who trusted us with their most important moments.</p>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testimonial-card fade-in-up stagger-1">
+          <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+          <p>"Stackly transformed our wedding into a fairytale. Every detail was perfect and our guests are still talking about it!"</p>
+          <div class="client">
+            <img src="images/client-1.webp" alt="Client">
+            <div><h4>Sarah Johnson</h4><span>Client</span></div>
+          </div>
+        </div>
+        <div class="testimonial-card fade-in-up stagger-2">
+          <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+          <p>"The corporate gala was flawless. Their team handled everything seamlessly. Highly recommend for any business event!"</p>
+          <div class="client">
+            <img src="images/client-2.webp" alt="Client">
+            <div><h4>Michael Chen</h4><span>CEO, TechCorp</span></div>
+          </div>
+        </div>
+        <div class="testimonial-card fade-in-up stagger-3">
+          <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+          <p>"From concept to execution, Stackly exceeded our expectations. Our music festival was the best one yet!"</p>
+          <div class="client">
+            <img src="images/client-3.webp" alt="Client">
+            <div><h4>Emily Rodriguez</h4><span>Event Director</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Team -->
+  <section class="team" id="team">
+    <div class="container">
+      <div class="section-header fade-in">
+        <h2>Meet Our Team</h2>
+        <div class="divider"></div>
+        <p>Talented professionals dedicated to making your event extraordinary.</p>
+      </div>
+      <div class="team-grid">
+        <div class="team-card fade-in-up stagger-1">
+          <div class="team-img">
+            <img src="images/team-1.webp" alt="Team Member">
+          </div>
+          <div class="team-info">
+            <h3>David Williams</h3>
+            <p>CEO & Founder</p>
+            <div class="team-social">
+              <a href="404.html"><i class="fab fa-facebook-f"></i></a>
+              <a href="404.html"><i class="fab fa-twitter"></i></a>
+              <a href="404.html"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+          </div>
+        </div>
+        <div class="team-card fade-in-up stagger-2">
+          <div class="team-img">
+            <img src="images/team-2.webp" alt="Team Member">
+          </div>
+          <div class="team-info">
+            <h3>Lisa Anderson</h3>
+            <p>Creative Director</p>
+            <div class="team-social">
+              <a href="404.html"><i class="fab fa-facebook-f"></i></a>
+              <a href="404.html"><i class="fab fa-twitter"></i></a>
+              <a href="404.html"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+          </div>
+        </div>
+        <div class="team-card fade-in-up stagger-3">
+          <div class="team-img">
+            <img src="images/team-3.webp" alt="Team Member">
+          </div>
+          <div class="team-info">
+            <h3>James Mitchell</h3>
+            <p>Operations Manager</p>
+            <div class="team-social">
+              <a href="404.html"><i class="fab fa-facebook-f"></i></a>
+              <a href="404.html"><i class="fab fa-twitter"></i></a>
+              <a href="404.html"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+          </div>
+        </div>
+        <div class="team-card fade-in-up stagger-4">
+          <div class="team-img">
+            <img src="images/team-4.webp" alt="Team Member">
+          </div>
+          <div class="team-info">
+            <h3>Sophia Lee</h3>
+            <p>Head of Design</p>
+            <div class="team-social">
+              <a href="404.html"><i class="fab fa-facebook-f"></i></a>
+              <a href="404.html"><i class="fab fa-twitter"></i></a>
+              <a href="404.html"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA / Newsletter -->
+  <section class="cta">
+    <div class="container">
+      <div class="cta-content fade-in">
+        <h2>Ready to Create Something Amazing?</h2>
+        <p>Let's bring your vision to life. Get in touch with us today and let's start planning your unforgettable event.</p>
+        <a href="contact.html" class="btn btn-light"><i class="fas fa-paper-plane"></i> Start Planning</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo" style="color:#fff"><img src="images/stackly logo.webp" alt="Stackly"></a>
+          <p>Creating unforgettable experiences for over a decade. From intimate gatherings to grand celebrations, we bring your vision to life.</p>
+          <div class="footer-social">
+            <a href="404.html"><i class="fab fa-facebook-f"></i></a>
+            <a href="404.html"><i class="fab fa-instagram"></i></a>
+            <a href="404.html"><i class="fab fa-twitter"></i></a>
+            <a href="404.html"><i class="fab fa-linkedin-in"></i></a>
+            <a href="404.html"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+        <div>
+          <h3>Quick Links</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="events.html">Events</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Services</h3>
+          <ul class="footer-links">
+            <li><a href="#">Event Planning</a></li>
+            <li><a href="#">Creative Design</a></li>
+            <li><a href="#">Entertainment</a></li>
+            <li><a href="#">Catering</a></li>
+            <li><a href="#">Photography</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Contact Info</h3>
+          <ul class="footer-contact">
+            <li><i class="fas fa-map-marker-alt"></i> 123 Event Street, NY 10001</li>
+            <li><i class="fas fa-phone"></i> +1 (555) 123-4567</li>
+            <li><i class="fas fa-envelope"></i> hello@stackly.com</li>
+            <li><i class="fas fa-clock"></i> Mon-Sat: 9AM - 8PM</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Stackly. All rights reserved. Designed with <i class="fas fa-heart" style="color:#e84393"></i></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Categories - Stackly</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .dash-page { min-height: 100vh; background: linear-gradient(135deg, #f8f9fa 0%, #e8e5ff 50%, #ffe8f0 100%); padding: 120px 20px 60px; display: flex; gap: 30px; align-items: flex-start; }
+    .dash-sidebar { width: 280px; background: #fff; border-radius: var(--radius); box-shadow: var(--shadow); padding: 30px 20px; position: sticky; top: 100px; flex-shrink: 0; }
+    .dash-sidebar .user-avatar { text-align: center; padding-bottom: 25px; border-bottom: 1px solid #f0f0f0; margin-bottom: 25px; }
+    .dash-sidebar .user-avatar .avatar-img { width: 80px; height: 80px; border-radius: 50%; background: var(--gradient1); display: flex; align-items: center; justify-content: center; margin: 0 auto 15px; font-size: 2rem; color: #fff; }
+    .dash-sidebar .user-avatar h3 { font-size: 1.1rem; font-family: 'Poppins', sans-serif; }
+    .dash-sidebar .user-avatar p { font-size: 0.85rem; color: #888; }
+    .dash-sidebar .sidebar-nav { list-style: none; }
+    .dash-sidebar .sidebar-nav li { margin-bottom: 5px; }
+    .dash-sidebar .sidebar-nav a { display: flex; align-items: center; gap: 14px; padding: 12px 16px; border-radius: 12px; text-decoration: none; color: var(--dark); font-weight: 500; font-size: 0.9rem; transition: var(--transition); }
+    .dash-sidebar .sidebar-nav a i { width: 22px; text-align: center; color: #999; transition: var(--transition); }
+    .dash-sidebar .sidebar-nav a:hover, .dash-sidebar .sidebar-nav a.active { background: linear-gradient(135deg, #f0edff, #f8f9fa); color: var(--primary); }
+    .dash-sidebar .sidebar-nav a:hover i, .dash-sidebar .sidebar-nav a.active i { color: var(--primary); }
+    .dash-sidebar .sidebar-nav .logout { margin-top: 20px; color: #e84393; }
+    .dash-sidebar .sidebar-nav .logout i { color: #e84393; }
+    .dash-sidebar .sidebar-nav .logout:hover { background: #ffe8f0; color: #e84393; }
+    .dash-main { flex: 1; min-width: 0; }
+    .dash-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; flex-wrap: wrap; gap: 15px; }
+    .dash-header h1 { font-size: 1.8rem; }
+    .dash-header h1 span { color: var(--dark); font-weight: 700; }
+    .dash-card { background: #fff; border-radius: var(--radius); padding: 25px; box-shadow: var(--shadow); }
+    .dash-card .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+    .dash-card .card-header h3 { font-size: 1.1rem; display: flex; align-items: center; gap: 10px; }
+    .dash-card .card-header h3 i { color: var(--primary); }
+    .dash-card .card-header .add-btn { background: var(--gradient1); color: #fff; padding: 8px 18px; border-radius: 8px; text-decoration: none; font-size: 0.82rem; font-weight: 500; transition: var(--transition); }
+    .dash-card .card-header .add-btn:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); }
+    .category-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .category-card { text-align: center; padding: 30px 20px; border-radius: var(--radius); background: #fff; box-shadow: var(--shadow); transition: var(--transition); border: 2px solid transparent; cursor: pointer; }
+    .category-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-hover); border-color: var(--primary); }
+    .category-card .cat-icon { width: 60px; height: 60px; border-radius: 16px; display: flex; align-items: center; justify-content: center; margin: 0 auto 15px; font-size: 1.5rem; color: #fff; }
+    .category-card h4 { font-size: 1.05rem; margin-bottom: 5px; }
+    .category-card p { color: #888; font-size: 0.82rem; }
+    .category-card .event-count { display: inline-block; margin-top: 12px; padding: 4px 14px; border-radius: 50px; font-size: 0.75rem; font-weight: 600; background: #f0edff; color: var(--primary); }
+    @media (max-width: 1024px) { .dash-page { flex-direction: column; } .dash-sidebar { width: 100%; position: static; display: flex; flex-wrap: wrap; gap: 15px; align-items: center; padding: 20px; } .dash-sidebar .user-avatar { display: flex; align-items: center; gap: 15px; padding-bottom: 0; border-bottom: none; margin-bottom: 0; } .dash-sidebar .sidebar-nav { display: flex; flex-wrap: wrap; gap: 5px; } .dash-sidebar .sidebar-nav li { margin: 0; } .dash-sidebar .sidebar-nav a { padding: 8px 14px; font-size: 0.82rem; } .dash-sidebar .sidebar-nav .logout { margin-top: 0; } .category-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 768px) { .dash-header { flex-direction: column; align-items: stretch; } .dash-header h1 { font-size: 1.4rem; } .category-grid { grid-template-columns: 1fr; } }
+  </style>
+
+  <style id="dashboard-mobile-sidebar-final-fix">
+    @media (max-width: 768px) {
+      .dash-sidebar { position: fixed !important; top: 0 !important; left: -310px !important; width: 285px !important; max-width: 86vw !important; height: 100vh !important; display: block !important; padding: 96px 18px 30px !important; overflow-y: auto !important; border-radius: 0 20px 20px 0 !important; z-index: 100001 !important; background: #fff !important; box-shadow: 10px 0 35px rgba(0,0,0,.18) !important; transition: left .35s ease !important; }
+      .dash-sidebar.active { left: 0 !important; }
+      .dash-sidebar .user-avatar { display:flex !important; align-items:center !important; gap:12px !important; text-align:left !important; padding-bottom:18px !important; margin-bottom:18px !important; border-bottom:1px solid #f0f0f0 !important; }
+      .dash-sidebar .user-avatar .avatar-img { width:48px !important; height:48px !important; min-width:48px !important; margin:0 !important; font-size:1.1rem !important; }
+      .dash-sidebar .sidebar-nav { display:block !important; width:100% !important; list-style:none !important; }
+      .dash-sidebar .sidebar-nav li { display:block !important; width:100% !important; margin:0 0 7px !important; }
+      .dash-sidebar .sidebar-nav a { display:flex !important; align-items:center !important; gap:12px !important; width:100% !important; padding:12px 14px !important; font-size:.9rem !important; white-space:normal !important; }
+      .dash-overlay { z-index:100000 !important; }
+    }
+  </style>
+<style id="real-final-sticky-header-force">
+
+/* ===== REAL FINAL FIX: HEADER MUST STAY FIXED ON DESKTOP + MOBILE ===== */
+:root { --stackly-header-height: 96px; --stackly-header-height-mobile: 76px; }
+html, body { margin: 0 !important; overflow-x: hidden !important; }
+body { padding-top: var(--stackly-header-height) !important; }
+.navbar, nav.navbar {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  width: 100% !important;
+  min-height: var(--stackly-header-height) !important;
+  padding: 12px 0 !important;
+  z-index: 999999999 !important;
+  background: #ffffff !important;
+  box-shadow: 0 8px 24px rgba(0,0,0,.08) !important;
+  transform: translateZ(0) !important;
+  -webkit-transform: translateZ(0) !important;
+  opacity: 1 !important;
+}
+.navbar.scrolled, nav.navbar.scrolled {
+  position: fixed !important;
+  top: 0 !important;
+  padding: 10px 0 !important;
+  background: #ffffff !important;
+}
+.navbar .container, nav.navbar .container {
+  min-height: 72px !important;
+  display: flex !important;
+  align-items: center !important;
+}
+.navbar .logo, nav.navbar .logo, .logo {
+  display: inline-flex !important;
+  align-items: center !important;
+  flex-shrink: 0 !important;
+  min-width: 190px !important;
+}
+.navbar .logo img, nav.navbar .logo img, .logo img {
+  width: 185px !important;
+  max-width: 185px !important;
+  height: auto !important;
+  max-height: 72px !important;
+  object-fit: contain !important;
+  display: block !important;
+  filter: none !important;
+  -webkit-filter: none !important;
+  mix-blend-mode: normal !important;
+  opacity: 1 !important;
+}
+.footer .logo img {
+  width: 170px !important;
+  max-width: 170px !important;
+  filter: none !important;
+  -webkit-filter: none !important;
+}
+.hero, .page-hero { padding-top: 0 !important; }
+.auth-page, .dash-page { margin-top: 0 !important; }
+@media (max-width: 768px) {
+  :root { --stackly-header-height: var(--stackly-header-height-mobile); }
+  body { padding-top: var(--stackly-header-height-mobile) !important; }
+  .navbar, nav.navbar {
+    min-height: var(--stackly-header-height-mobile) !important;
+    padding: 8px 0 !important;
+  }
+  .navbar .container, nav.navbar .container { min-height: 60px !important; }
+  .navbar .logo, nav.navbar .logo, .logo { min-width: 150px !important; }
+  .navbar .logo img, nav.navbar .logo img, .logo img {
+    width: 150px !important;
+    max-width: 150px !important;
+    max-height: 58px !important;
+  }
+  .footer .logo img { width: 145px !important; max-width: 145px !important; }
+}
+</style>
+<style id="home-mobile-header-final-fix">
+
+/* ===== FINAL CLEAN HEADER + HOME MOBILE FIX (07-Jul) ===== */
+:root{
+  --final-header-desktop: 96px;
+  --final-header-mobile: 76px;
+}
+html, body{
+  margin:0 !important;
+  max-width:100% !important;
+  overflow-x:hidden !important;
+}
+body{
+  padding-top:var(--final-header-desktop) !important;
+}
+.navbar, nav.navbar{
+  position:fixed !important;
+  top:0 !important;
+  left:0 !important;
+  right:0 !important;
+  width:100% !important;
+  min-height:var(--final-header-desktop) !important;
+  padding:12px 0 !important;
+  z-index:2147483647 !important;
+  background:#ffffff !important;
+  box-shadow:0 8px 24px rgba(0,0,0,.08) !important;
+  transform:none !important;
+  -webkit-transform:none !important;
+  opacity:1 !important;
+}
+.navbar.scrolled, nav.navbar.scrolled{
+  position:fixed !important;
+  top:0 !important;
+  background:#ffffff !important;
+  padding:10px 0 !important;
+}
+.navbar .container, nav.navbar .container{
+  min-height:72px !important;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:space-between !important;
+}
+.navbar .logo, nav.navbar .logo, .logo{
+  display:inline-flex !important;
+  align-items:center !important;
+  flex-shrink:0 !important;
+  min-width:190px !important;
+}
+.navbar .logo img, nav.navbar .logo img, .logo img{
+  width:185px !important;
+  max-width:185px !important;
+  height:auto !important;
+  max-height:72px !important;
+  object-fit:contain !important;
+  display:block !important;
+  filter:none !important;
+  -webkit-filter:none !important;
+  mix-blend-mode:normal !important;
+  opacity:1 !important;
+  background:transparent !important;
+}
+.footer .logo img{
+  width:170px !important;
+  max-width:170px !important;
+  height:auto !important;
+  filter:none !important;
+  -webkit-filter:none !important;
+}
+.hero{
+  min-height:calc(100vh - var(--final-header-desktop)) !important;
+  padding-top:0 !important;
+  padding-bottom:50px !important;
+  align-items:center !important;
+}
+.hero .container{
+  padding-top:24px !important;
+}
+.page-hero{
+  padding-top:70px !important;
+}
+.auth-page, .dash-page{
+  padding-top:36px !important;
+}
+@media (max-width:768px){
+  body{
+    padding-top:var(--final-header-mobile) !important;
+  }
+  .navbar, nav.navbar{
+    min-height:var(--final-header-mobile) !important;
+    padding:8px 0 !important;
+  }
+  .navbar .container, nav.navbar .container{
+    min-height:60px !important;
+    padding-left:22px !important;
+    padding-right:22px !important;
+  }
+  .navbar .logo, nav.navbar .logo, .logo{
+    min-width:170px !important;
+  }
+  .navbar .logo img, nav.navbar .logo img, .logo img{
+    width:170px !important;
+    max-width:170px !important;
+    max-height:60px !important;
+  }
+  .hamburger{
+    display:flex !important;
+    position:relative !important;
+    z-index:2147483647 !important;
+  }
+  .hero{
+    min-height:auto !important;
+    display:block !important;
+    padding-top:36px !important;
+    padding-bottom:46px !important;
+    overflow:hidden !important;
+  }
+  .hero .container{
+    display:grid !important;
+    grid-template-columns:1fr !important;
+    gap:24px !important;
+    padding-top:0 !important;
+    text-align:center !important;
+    align-items:start !important;
+  }
+  .hero-content{
+    width:100% !important;
+    max-width:100% !important;
+    margin:0 auto !important;
+  }
+  .hero-content h1{
+    font-size:2.15rem !important;
+    line-height:1.28 !important;
+    margin:0 0 20px !important;
+    padding-top:0 !important;
+    word-break:normal !important;
+  }
+  .hero-content p{
+    font-size:1rem !important;
+    line-height:1.7 !important;
+    margin:0 auto 26px !important;
+    max-width:95% !important;
+  }
+  .hero-buttons{
+    justify-content:center !important;
+  }
+  .hero-stats{
+    justify-content:center !important;
+    gap:18px !important;
+    margin-top:28px !important;
+    padding-top:22px !important;
+  }
+  .hero-image{
+    width:100% !important;
+    margin-top:4px !important;
+  }
+  .hero-image .main-img{
+    max-width:330px !important;
+    width:92% !important;
+  }
+  .page-hero{
+    padding-top:54px !important;
+  }
+  .auth-page, .dash-page{
+    padding-top:28px !important;
+  }
+}
+@media (max-width:480px){
+  .navbar .container, nav.navbar .container{
+    padding-left:20px !important;
+    padding-right:20px !important;
+  }
+  .navbar .logo, nav.navbar .logo, .logo{
+    min-width:160px !important;
+  }
+  .navbar .logo img, nav.navbar .logo img, .logo img{
+    width:160px !important;
+    max-width:160px !important;
+  }
+  .hero{
+    padding-top:34px !important;
+  }
+  .hero-content h1{
+    font-size:2rem !important;
+    line-height:1.3 !important;
+  }
+  .hero-content p{
+    font-size:.96rem !important;
+    max-width:100% !important;
+  }
+}
+
+</style>
+<style>
+
+/* FINAL V9: Desktop dashboard fixed sidebar + only dash-main scrolls */
+@media (min-width: 769px) {
+  html,
+  body {
+    height: 100% !important;
+    min-height: 100% !important;
+    overflow: hidden !important;
+  }
+
+  body {
+    padding-top: var(--final-header-desktop, 96px) !important;
+  }
+
+  body > .navbar,
+  body > nav.navbar,
+  .navbar,
+  nav.navbar {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    height: var(--final-header-desktop, 96px) !important;
+    min-height: var(--final-header-desktop, 96px) !important;
+    z-index: 99999 !important;
+  }
+
+  .dash-page {
+    position: fixed !important;
+    top: var(--final-header-desktop, 96px) !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    width: 100% !important;
+    height: calc(100vh - var(--final-header-desktop, 96px)) !important;
+    min-height: 0 !important;
+    max-height: calc(100vh - var(--final-header-desktop, 96px)) !important;
+    display: grid !important;
+    grid-template-columns: 318px minmax(0, 1fr) !important;
+    gap: 0 !important;
+    align-items: stretch !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: hidden !important;
+    background: linear-gradient(110deg, #ffffff 0 318px, #f2f0ff 318px 100%) !important;
+  }
+
+  .dash-sidebar {
+    grid-column: 1 !important;
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    width: 318px !important;
+    max-width: 318px !important;
+    min-width: 318px !important;
+    height: 100% !important;
+    min-height: 100% !important;
+    max-height: 100% !important;
+    align-self: stretch !important;
+    border-radius: 0 !important;
+    background: #fff !important;
+    border-right: 1px solid #edf0f5 !important;
+    box-shadow: none !important;
+    padding: 38px 16px 18px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    overflow: hidden !important;
+    transform: none !important;
+    z-index: 10 !important;
+  }
+
+  .dash-sidebar .user-avatar {
+    flex: 0 0 auto !important;
+  }
+
+  .dash-sidebar .sidebar-nav {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    height: auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    overflow: hidden !important;
+  }
+
+  .dash-sidebar .sidebar-nav li:has(a.logout),
+  .dash-sidebar .sidebar-nav .logout {
+    margin-top: auto !important;
+  }
+
+  .dash-main {
+    grid-column: 2 !important;
+    min-width: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    max-height: 100% !important;
+    margin: 0 !important;
+    padding: 34px 36px 46px !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    scrollbar-gutter: stable !important;
+    background: radial-gradient(circle at 18% 0%, rgba(117,103,245,.12), transparent 34%), linear-gradient(135deg, #f9f7ff 0%, #eef7ff 100%) !important;
+  }
+}
+
+</style>
+</head>
+<body>
+  <div id="preloader"><div class="loader"></div></div>
+  <button id="back-to-top"><i class="fas fa-arrow-up"></i></button>
+  <nav class="navbar">
+    <div class="container">
+      <a href="404.html" class="logo"><img src="images/stackly logo.webp" alt="Stackly"></a>
+      <button class="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+  <section class="dash-page">
+    <aside class="dash-sidebar fade-in-up">
+      <div class="user-avatar">
+        <div class="avatar-img"><i class="fas fa-user-shield"></i></div>
+        <h3 id="dashAdminName">Admin Panel</h3>
+        <p id="dashAdminEmail">admin@example.com</p>
+      </div>
+      <ul class="sidebar-nav">
+        <li><a href="dashboard-admin.html"><i class="fas fa-th-large"></i> Dashboard</a></li>
+        <li><a href="admin-users.html"><i class="fas fa-users"></i> Users</a></li>
+        <li><a href="admin-events.html"><i class="fas fa-calendar-alt"></i> Events</a></li>
+        <li><a href="admin-categories.html" class="active"><i class="fas fa-tags"></i> Categories</a></li>
+        <li><a href="admin-payments.html"><i class="fas fa-credit-card"></i> Payments</a></li>
+        <li><a href="admin-analytics.html"><i class="fas fa-chart-bar"></i> Analytics</a></li>
+        <li><a href="admin-settings.html"><i class="fas fa-cog"></i> Settings</a></li>
+        <li><a href="login.html" class="logout"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+      </ul>
+    </aside>
+    <main class="dash-main">
+      <div class="dash-header fade-in-up">
+        <div>
+          <h1>Category <span>Management</span></h1>
+          <p style="color:#888;font-size:0.9rem">Organize events by categories and tags</p>
+        </div>
+      </div>
+
+      <div class="dash-card fade-in-up">
+        <div class="card-header">
+          <h3><i class="fas fa-tags"></i> All Categories</h3>
+          <a href="404.html" class="add-btn"><i class="fas fa-plus"></i> Add Category</a>
+        </div>
+        <div class="category-grid">
+          <div class="category-card" style="cursor:pointer">
+            <div class="cat-icon" style="background:var(--gradient1)"><i class="fas fa-music"></i></div>
+            <h4>Music</h4>
+            <p>Concerts, festivals, live shows</p>
+            <span class="event-count">12 Events</span>
+          </div>
+          <div class="category-card" style="cursor:pointer">
+            <div class="cat-icon" style="background:var(--gradient2)"><i class="fas fa-laptop"></i></div>
+            <h4>Tech</h4>
+            <p>Conferences, hackathons, meetups</p>
+            <span class="event-count">8 Events</span>
+          </div>
+          <div class="category-card" style="cursor:pointer">
+            <div class="cat-icon" style="background:var(--gradient3)"><i class="fas fa-palette"></i></div>
+            <h4>Art & Design</h4>
+            <p>Exhibitions, workshops, galleries</p>
+            <span class="event-count">6 Events</span>
+          </div>
+          <div class="category-card" style="cursor:pointer">
+            <div class="cat-icon" style="background:var(--gradient4)"><i class="fas fa-utensils"></i></div>
+            <h4>Food</h4>
+            <p>Festivals, tastings, culinary events</p>
+            <span class="event-count">5 Events</span>
+          </div>
+          <div class="category-card" style="cursor:pointer">
+            <div class="cat-icon" style="background:linear-gradient(135deg,#a29bfe,#6c5ce7)"><i class="fas fa-microphone"></i></div>
+            <h4>Entertainment</h4>
+            <p>Comedy shows, theater, performances</p>
+            <span class="event-count">4 Events</span>
+          </div>
+          <div class="category-card" style="cursor:pointer">
+            <div class="cat-icon" style="background:linear-gradient(135deg,#fd79a8,#e84393)"><i class="fas fa-graduation-cap"></i></div>
+            <h4>Education</h4>
+            <p>Seminars, workshops, training</p>
+            <span class="event-count">7 Events</span>
+          </div>
+        </div>
+      </div>
+    </main>
+  </section>
+  <script>
+    const adminName = localStorage.getItem('loggedInName') || 'Admin';
+    const adminEmail = localStorage.getItem('loggedInEmail') || 'admin@example.com';
+    document.getElementById('dashAdminName').textContent = adminName;
+    document.getElementById('dashAdminEmail').textContent = adminEmail;
+  </script>
+  <script src="js/main.js"></script>
+</body>
+</html>
